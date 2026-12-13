@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eli Bellé-Passi — Portfolio</title>
+<meta name="description" content="Portfolio d'Eli Bellé-Passi, étudiant en BUT Information-Communication (Publicité) à Besançon : graphisme, montage vidéo, conception-rédaction.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: affiche de cinéma, nuit à Brooklyn — direct, confiant, en français
+   IDEA: une seule bobine qu'on déroule : générique, présentation, projets, parcours, contact
+   PICTURE: titre-affiche PORT 20 / FOLIO 26 entre deux arches rouges, puis les vrais visuels
+   COLOUR and TYPE: noir texturé, rouge Miles, aberration cyan/magenta ; Big Shoulders Display + Outfit
+   LAYOUT: une page à ancres, nav collante avec section active, fiches projet en panneau plein écran */
+:root{color-scheme:dark;--bg:#0c0c0f;--bg2:#141418;--ink:#f3ece2;--mute:#a19b92;--red:#e8202a;--red2:#b5121b;--cy:#1ed6e8;--mg:#ff2d87;--line:#2a2a30;--r:18px;--d:'Big Shoulders Display',Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}img,video{display:block;max-width:100%}
+.d{font-family:var(--d);font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:.5px;margin:0}
+.gl{text-shadow:-.045em 0 0 var(--cy),.045em 0 0 var(--mg)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:400;background:var(--red);padding:8px 14px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#projets">Aller aux projets</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="sE" viewBox="0 0 40 40"><path d="M9 6h20v5.5H15.5v5.2h7L17 23h-1.5v5.5H29V34H9z" fill="currentColor"/><path d="M30 12 20 24h6l-4 10 12-14h-6z" fill="var(--bolt,#e8202a)"/></symbol>
+</svg>
+
+<!-- NAV -->
+<style>
+.nav{position:sticky;top:0;z-index:50;background:rgba(12,12,15,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--d);font-weight:800;font-size:20px;letter-spacing:1px;text-transform:uppercase}
+.brand svg{width:34px;height:34px}
+.nav nav{display:flex;gap:clamp(12px,2.6vw,32px)}
+.nav nav a{position:relative;white-space:nowrap;font-family:var(--d);font-weight:800;font-size:20px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;padding:10px 0}
+.nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav nav a:hover,.nav nav a.on{color:var(--red)}.nav nav a.on::after{transform:none}
+.mq{--bolt:#f3ece2;background:var(--red);color:#0c0c0f;overflow:hidden;white-space:nowrap;border-block:2px solid #000}
+.mq div{display:inline-flex;align-items:center;gap:22px;padding:11px 0;animation:mq 34s linear infinite}
+.mq span{font-family:var(--d);font-weight:900;font-size:24px;letter-spacing:1px;text-transform:uppercase}
+.mq svg{width:22px;height:22px}
+.mq.o{background:transparent;color:var(--ink);border-color:var(--line);--bolt:var(--red)}.mq.o div{animation-direction:reverse;animation-duration:40s}
+.mq.o span{-webkit-text-stroke:1px var(--ink);color:transparent;font-size:30px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.nr{display:flex;align-items:center;gap:clamp(12px,2.4vw,28px)}
+.pill{display:inline-grid;place-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--red);color:var(--ink);font-family:var(--d);font-weight:800;font-size:19px;letter-spacing:1px;text-decoration:none;white-space:nowrap;transition:background .2s}
+.pill:hover{background:var(--red2)}.pill.o{background:transparent;border:2px solid var(--ink);font-family:Outfit;font-weight:600;font-size:16px;padding:0 13px}.pill.o:hover{background:var(--ink);color:#0c0c0f}
+@media(max-width:700px){.brand span{display:none}.nav nav a{font-size:16px}.nav nav a[href="#accueil"],.pill.li{display:none}.nr{gap:10px}.nav nav{gap:10px}.nav nav a{font-size:15px;letter-spacing:.5px}.pill{min-height:36px;padding:0 12px;font-size:17px}}
+</style>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="#accueil"><svg><use href="#sE"/></svg><span>Eli Bellé-Passi</span></a>
+ <div class="nr"><nav aria-label="Sections"><a href="#accueil">Accueil</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav><a class="pill" href="media/cv-eli-belle-passi.pdf" target="_blank" rel="noopener">CV ↗</a><a class="pill o li" href="https://www.linkedin.com/in/eli-bell%C3%A9-passi-11a559409" target="_blank" rel="noopener" aria-label="LinkedIn">in</a></div>
+</div></header>
+
+<main>
+<!-- HERO -->
+<style>
+.hero{position:relative;min-height:calc(100svh - 64px);display:grid;place-items:center;padding:60px max(5vw,18px) 120px;isolation:isolate}
+.hero::before,.hero::after{content:"";position:absolute;top:0;bottom:0;width:22vw;z-index:-1;background:var(--red);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H10C10 32 55 50 100 50C55 50 10 68 10 100H0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H10C10 32 55 50 100 50C55 50 10 68 10 100H0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.hero::before{left:0}.hero::after{right:0;transform:scaleX(-1)}
+.ht{display:grid;grid-template-columns:auto auto;gap:clamp(8px,1.4vw,18px);align-items:stretch}
+.by{grid-column:2;text-align:center;font-size:18px;margin-bottom:6px}.by b{font-family:var(--d);font-weight:900;font-size:26px;letter-spacing:.5px;text-transform:uppercase}
+.vt{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--d);font-weight:800;font-size:clamp(14px,1.7vw,27px);letter-spacing:1.5px;white-space:nowrap;align-self:center;color:var(--red);text-transform:uppercase}
+.big{display:grid;grid-template-columns:auto auto;justify-content:center;justify-self:center;column-gap:.18em;font-size:clamp(78px,15vw,230px);color:var(--red)}
+.hbar{position:absolute;left:max(5vw,18px);right:max(5vw,18px);bottom:34px;display:flex;align-items:center;gap:22px;font-size:14px;color:var(--mute)}
+.hbar i{flex:1;height:2px;background:var(--ink);opacity:.8}.hbar svg{width:32px;height:32px;color:var(--ink)}
+.hcta{grid-column:2;display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:26px}
+.cue{font-family:var(--d);font-weight:800;font-size:18px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;color:var(--ink);white-space:nowrap}
+.cue b{display:inline-block;color:var(--red);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+@media(max-width:600px){.hero{min-height:auto;padding:56px 18px 110px}.hero::before,.hero::after{width:16vw}.vt,.hbar>span:last-child{display:none}.ht{grid-template-columns:auto}.by,.hcta{grid-column:1}.ht{justify-items:center;width:100%}.by{white-space:nowrap;font-size:15px}.by b{font-size:20px}.big{font-size:clamp(48px,14.5vw,110px);column-gap:.14em}.hero{padding-inline:calc(16vw + 6px)}}
+</style>
+<section id="accueil" class="hero" aria-label="Accueil">
+ <div class="ht">
+  <div class="by">par <b>Eli Bellé-Passi</b></div>
+  <div class="vt">Pub · Graphisme · Montage</div>
+  <h1 class="d big gl"><span>Port</span><span>20</span><span>Folio</span><span>26</span></h1>
+  <div class="hcta"><a class="btn" href="media/cv-eli-belle-passi.pdf" target="_blank" rel="noopener">Voir mon CV</a><a class="btn o" href="https://www.linkedin.com/in/eli-bell%C3%A9-passi-11a559409" target="_blank" rel="noopener">Mon LinkedIn</a></div>
+ </div>
+ <div class="hbar"><svg><use href="#sE"/></svg><i></i><a class="cue" href="#bio">Défiler <b>↓</b></a><i></i><span>Besançon — 2026</span></div>
+</section>
+<div class="mq" aria-hidden="true"><div id="mq1"></div></div>
+
+<!-- PRÉSENTATION -->
+<style>
+.sec{padding-block:clamp(80px,10vw,140px)}
+.lab{display:block;font-family:var(--d);font-weight:800;font-size:20px;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:12px}
+.h2{font-size:clamp(52px,7.5vw,112px)}
+.bio{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:clamp(34px,6vw,90px);align-items:center}
+.ph{position:relative;aspect-ratio:4/5;max-width:420px;width:100%;margin:0 auto}
+.ph::before{content:"";position:absolute;inset:22% 0 0 0;background:var(--red);border-radius:60px 60px 24px 24px}
+.ph img{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom;border-radius:0 0 24px 24px}
+.ph .tag{position:absolute;right:-8px;top:30%;background:var(--ink);color:#0c0c0f;font-family:var(--d);font-weight:900;font-size:20px;letter-spacing:1px;text-transform:uppercase;padding:8px 14px 6px;border-radius:999px;transform:rotate(6deg)}
+.bio h2{margin-bottom:30px}
+.blocks{display:grid;gap:22px}
+.blk{display:grid;grid-template-columns:64px 1fr;gap:18px;padding-top:20px;border-top:1px solid var(--line)}
+.blk .n{font-family:var(--d);font-weight:900;font-size:44px;line-height:.9;color:var(--red)}
+.blk h3{font-family:var(--d);font-weight:900;font-size:30px;text-transform:uppercase;margin:0 0 6px;line-height:1}
+.blk p{margin:0}
+@media(max-width:900px){.bio{grid-template-columns:1fr}.ph{max-width:340px}}
+</style>
+<section id="bio" class="wrap sec">
+ <div class="bio">
+  <div class="ph rv"><img src="media/eli-photo.png" alt="Portrait d'Eli Bellé-Passi"><span class="tag">19 ans · Besançon</span></div>
+  <div>
+   <span class="lab rv">(01) Présentation</span>
+   <h2 class="d h2 rv">Salut, moi c'est <span style="color:var(--red)">Eli.</span></h2>
+   <div class="blocks">
+    <div class="blk rv"><span class="n">01</span><div><h3>Le profil</h3><p>Étudiant en deuxième année de BUT Information-Communication, parcours Publicité, à l'IUT de Besançon-Vesoul. J'apprends la pub par la conception-rédaction, le graphisme et le montage : je cherche l'insight, puis j'en tire une créa.</p></div></div>
+    <div class="blk rv"><span class="n">02</span><div><h3>Le stage</h3><p>Je cherche un stage de 8 semaines, du 19 avril au 12 juin 2027, dans une agence, un club ou une marque qui a quelque chose à raconter.</p></div></div>
+    <div class="blk rv"><span class="n">03</span><div><h3>Ce qui me fait vibrer</h3><p>Le sport, le jeu vidéo, le cinéma et la mode. Ancien joueur de basket en club, j'ai fait du montage ma vraie passion : trouver le rythme, choisir le bon plan, caler la coupe sur le son.</p></div></div>
+   </div>
+   <div class="btns rv" style="margin-top:30px"><a class="btn" href="media/cv-eli-belle-passi.pdf" target="_blank" rel="noopener">Télécharger mon CV</a><a class="btn o" href="https://www.linkedin.com/in/eli-bell%C3%A9-passi-11a559409" target="_blank" rel="noopener">Me suivre sur LinkedIn</a></div>
+  </div>
+ </div>
+</section>
+<div class="mq o" aria-hidden="true"><div id="mq2"></div></div>
+
+<!-- PROJETS -->
+<style>
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:20px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:16px;flex-wrap:wrap}
+.sec-h p{margin:0;color:var(--mute);max-width:36ch}
+.hint{color:var(--mute);font-size:15px;margin:0 0 50px}
+.grid{display:flex;flex-direction:column;gap:clamp(60px,8vw,110px)}
+.card{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;text-decoration:none;cursor:pointer}
+.card:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.card:nth-child(even) .th{order:2}
+.card .th{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:var(--r);background:#000;border:1px solid var(--line);transition:border-color .3s,transform .4s}
+.card .th img,.card .th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s,opacity .4s}
+.card .th video{opacity:0}.card.play .th video{opacity:1}
+.card:hover .th{border-color:var(--red);transform:rotate(-1deg)}.card:nth-child(even):hover .th{transform:rotate(1deg)}
+.card:hover .th img{transform:scale(1.06)}
+.card .th::after{content:"Ouvrir la fiche →";position:absolute;left:16px;bottom:16px;background:var(--red);color:var(--ink);font-family:var(--d);font-weight:800;font-size:20px;letter-spacing:1px;text-transform:uppercase;padding:8px 16px 6px;border-radius:999px;transform:translateY(70px);transition:transform .35s}
+.card:hover .th::after,.card:focus-visible .th::after{transform:none}
+.card .lb{display:flex;gap:12px;align-items:center;color:var(--mute);font-size:15px}
+.card .lb b{font-family:var(--d);font-weight:900;font-size:22px;color:var(--red)}
+.card h3{font-size:clamp(52px,6.5vw,104px);margin:10px 0 14px;transition:color .25s}
+.card:hover h3{color:var(--red)}
+.card .hk{font-size:clamp(20px,1.8vw,24px);font-weight:400;line-height:1.35;margin:0 0 18px;max-width:28ch}
+.tg{display:flex;flex-wrap:wrap;gap:8px}.tg span{border:1.5px solid var(--line);border-radius:999px;padding:3px 13px;font-size:14px;color:var(--mute)}
+.th.cream{background:#f3ece2!important}.th.cream img{object-fit:contain!important;inset:12%!important;width:76%!important;height:76%!important}
+@media(max-width:900px){.card,.card:nth-child(even){grid-template-columns:1fr}.card:nth-child(even) .th{order:0}}
+</style>
+<section id="projets" class="wrap sec" style="padding-top:clamp(70px,8vw,110px)">
+ <span class="lab rv">(02) Projets</span>
+ <div class="sec-h rv"><h2 class="d h2">Projets sélectionnés</h2><p>Six projets, trois terrains : l'image, la vidéo et les idées.</p></div>
+ <p class="hint rv">Clique sur un projet pour ouvrir sa fiche : le contexte, l'idée et la fabrication.</p>
+ <div class="grid" id="cards"></div>
+</section>
+
+<!-- PARCOURS -->
+<style>
+.pc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(34px,6vw,90px)}
+.h4{display:flex;align-items:center;gap:10px;font-size:36px;color:var(--red);margin:0 0 18px}
+.h4 svg{width:24px;height:24px;color:var(--ink)}
+.xp{display:grid;grid-template-columns:130px 1fr;gap:4px 22px;padding:18px 0;border-top:1px solid var(--line)}
+.xp .r{text-align:right;color:var(--mute);font-size:15px}.xp .r b{display:block;color:var(--ink);font-weight:600}
+.xp h5{margin:0 0 4px;font-size:19px;font-weight:600}.xp p{margin:0;font-size:16px}
+.side>div{margin-bottom:40px}
+.sk{display:flex;flex-wrap:wrap;gap:12px}
+.sk div{text-align:center;font-size:13px;color:var(--mute);width:72px}
+.sk b{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 6px;border-radius:15px;background:var(--ink);color:#0c0c0f;font:600 24px Outfit}
+.lang{display:grid;grid-template-columns:110px 1fr;gap:4px}.lang b{font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pills span{border:1.5px solid var(--ink);border-radius:999px;padding:3px 14px;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 26px 10px;border-radius:999px;background:var(--red);color:var(--ink);font-family:var(--d);font-weight:800;font-size:21px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--red2)}.btn.o{background:transparent;border:2px solid var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.pc{grid-template-columns:1fr}}
+@media(max-width:520px){.xp{grid-template-columns:1fr}.xp .r{text-align:left}}
+</style>
+<section id="parcours" class="sec" style="background:var(--bg2);border-block:1px solid var(--line)">
+ <div class="wrap">
+  <span class="lab rv">(03) Parcours</span>
+  <h2 class="d h2 rv" style="margin-bottom:50px">Ce que j'ai déjà <span style="color:var(--red)">dans les mains.</span></h2>
+  <div class="pc">
+   <div>
+    <h3 class="d h4 rv">Expériences <svg><use href="#sE"/></svg></h3>
+    <div class="xp rv"><div class="r"><b>Bénévole</b>2026 – auj.</div><div><h5>Nexus Basketball Academy</h5><p>Affiches des stages, visuels de concours et vidéos récap, en équipe de trois. Bientôt, le plan de communication.</p></div></div>
+    <div class="xp rv"><div class="r"><b>Stagiaire</b>Fév. – mars 2026</div><div><h5>MOVO, Paris</h5><p>Affiches pour la Cie Nicolas Huchard et carte d'invitation pour une présentation au Théâtre du Châtelet, adressée à des marques comme Hermès, Lacoste ou Nike.</p></div></div>
+    <div class="xp rv"><div class="r"><b>Perso</b>En continu</div><div><h5>Montages TikTok</h5><p>Montages After Effects autour du cinéma et des séries ; mon TikTok le plus vu dépasse 1,8 M de vues.</p></div></div>
+    <h3 class="d h4 rv" style="margin-top:44px">Formation <svg><use href="#sE"/></svg></h3>
+    <div class="xp rv"><div class="r">2025 – 2027</div><div><h5>BUT Information-Communication, parcours Publicité</h5><p>IUT de Besançon-Vesoul</p></div></div>
+    <div class="xp rv"><div class="r">2025</div><div><h5>Baccalauréat STMG, Mercatique</h5><p>Lycée Victor Hugo, Besançon</p></div></div>
+   </div>
+   <div class="side">
+    <div class="rv"><h3 class="d h4">Outils <svg><use href="#sE"/></svg></h3>
+     <div class="sk"><div><b>Ps</b>Intermédiaire</div><div><b>Ai</b>Intermédiaire</div><div><b>Pr</b>Intermédiaire</div><div><b>Ae</b>Intermédiaire</div><div><b>Id</b>Débutant</div></div></div>
+    <div class="rv"><h3 class="d h4">Langues <svg><use href="#sE"/></svg></h3>
+     <div class="lang"><span>Français</span><b>Langue maternelle</b><span>Anglais</span><b>Très bon niveau</b><span>Espagnol</span><b>Notions</b></div></div>
+    <div class="rv"><h3 class="d h4">Centres d'intérêt <svg><use href="#sE"/></svg></h3>
+     <div class="pills"><span>Basket</span><span>Cinéma</span><span>Séries</span><span>Comics</span><span>Gaming</span><span>Hip-hop</span><span>Streetwear</span><span>Beatmaking</span></div></div>
+    <div class="btns rv"><a class="btn" href="media/cv-eli-belle-passi.pdf" target="_blank" rel="noopener">Mon CV (PDF)</a><a class="btn o" href="https://www.linkedin.com/in/eli-bell%C3%A9-passi-11a559409" target="_blank" rel="noopener">LinkedIn</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<style>
+.ct{text-align:center;position:relative;background:radial-gradient(60% 70% at 50% 115%,rgba(232,32,42,.35),transparent 70%)}
+.ct .h2{font-size:clamp(60px,10vw,150px);margin:6px 0 18px}
+.ct .s{font-size:20px;margin:0 auto 40px;max-width:40ch}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:820px;margin:0 auto 34px;text-align:left}
+.cc{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.cc small{display:block;color:var(--mute);font-size:14px}.cc a{font-size:19px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.cc button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px Outfit;cursor:pointer}
+.cc button.ok{background:var(--ink);color:#0c0c0f}
+.cc.hl{border-color:var(--red)}.cc .go{flex:none;display:inline-grid;place-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--red);color:var(--ink);font:600 14px Outfit;text-decoration:none}.cc .go:hover{background:var(--red2)}
+@media(max-width:700px){.cards{grid-template-columns:1fr}}
+</style>
+<section id="contact" class="sec ct">
+ <div class="wrap">
+  <span class="lab rv">(04) Contact</span>
+  <h2 class="d h2 gl rv">On en parle&nbsp;?</h2>
+  <p class="s rv">Un stage, un projet ou simplement un retour sur mon travail : écris-moi, je réponds vite.</p>
+  <div class="cards rv">
+   <div class="cc"><div><small>E-mail</small><a href="mailto:elibellepassi7@gmail.com">elibellepassi7@gmail.com</a></div><button type="button" data-copy="elibellepassi7@gmail.com">Copier</button></div>
+   <div class="cc"><div><small>Téléphone</small><a href="tel:+33671414237">06 71 41 42 37</a></div><button type="button" data-copy="06 71 41 42 37">Copier</button></div>
+   <div class="cc hl"><div><small>Curriculum vitae</small><a href="media/cv-eli-belle-passi.pdf" target="_blank" rel="noopener">Mon CV en PDF</a></div><a class="go" href="media/cv-eli-belle-passi.pdf" target="_blank" rel="noopener">Ouvrir ↗</a></div>
+   <div class="cc hl"><div><small>LinkedIn</small><a href="https://www.linkedin.com/in/eli-bell%C3%A9-passi-11a559409" target="_blank" rel="noopener">Eli Bellé-Passi</a></div><a class="go" href="https://www.linkedin.com/in/eli-bell%C3%A9-passi-11a559409" target="_blank" rel="noopener">Voir ↗</a></div>
+  </div>
+  <div class="btns rv" style="justify-content:center"><a class="btn" href="mailto:elibellepassi7@gmail.com">Écris-moi</a></div>
+ </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<style>
+.ft{border-top:1px solid var(--line)}
+.ft .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:24px;font-size:14px;color:var(--mute)}
+.ft a{text-decoration:none;color:var(--ink);font-weight:600}.ft a:hover{color:var(--red)}
+.ft svg{width:26px;height:26px;vertical-align:middle;margin-right:8px;color:var(--ink)}
+</style>
+<div class="mq" aria-hidden="true"><div id="mq3"></div></div>
+<footer class="ft"><div class="wrap">
+ <span><svg><use href="#sE"/></svg>© 2026 Eli Bellé-Passi</span>
+ <span>Il est <b id="clock" style="color:var(--ink)">--:--</b> à Besançon</span>
+ <span><a href="media/cv-eli-belle-passi.pdf" target="_blank" rel="noopener">CV</a> · <a href="https://www.linkedin.com/in/eli-bell%C3%A9-passi-11a559409" target="_blank" rel="noopener">LinkedIn</a> · <a href="#accueil">Retour en haut ↑</a></span>
+</div></footer>
+
+<!-- FICHE PROJET (panneau) -->
+<style>
+.sheet{position:fixed;inset:0;z-index:200;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
+.sheet.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.close{position:fixed;top:14px;right:max(3vw,14px);z-index:210;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:rgba(12,12,15,.85);color:var(--ink);font-family:var(--d);font-weight:800;font-size:19px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet.open~.close{opacity:1;pointer-events:auto}
+.close:hover{background:var(--red);border-color:var(--red)}
+.slide{position:relative;min-height:62svh;background:var(--red);display:grid;place-items:center;text-align:center;padding:90px max(5vw,18px) 110px;overflow:hidden;--bolt:var(--ink)}
+.slide::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(0,0,0,.22) 1.3px,transparent 1.5px) 0 0/11px 11px;opacity:.55}
+.slide>*{position:relative}.slide>.hbar{position:absolute;color:#0c0c0f}.slide .hbar i{background:#0c0c0f}.slide .hbar svg{color:#0c0c0f}
+.slide .ico{width:clamp(60px,8vw,96px);height:clamp(60px,8vw,96px);color:#0c0c0f;margin:0 auto 20px}
+.slide h2{font-size:clamp(44px,12vw,190px);color:var(--ink);text-wrap:balance;overflow-wrap:anywhere}
+.slide p{margin:18px 0 0;font-family:var(--d);font-weight:800;font-size:24px;letter-spacing:1px;text-transform:uppercase;color:#0c0c0f}
+.pj{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(30px,5vw,80px);padding-block:clamp(60px,8vw,110px);align-items:start}
+.pj aside{position:sticky;top:80px;display:flex;flex-direction:column;gap:16px}
+.pj aside .lb2{color:var(--mute);font-size:15px}
+.pj aside h3{font-size:clamp(46px,5vw,70px);color:var(--red)}
+.pj aside p{margin:0}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:10px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.meta dt{color:var(--mute)}.meta dd{margin:0}
+.mos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mos>*{border-radius:var(--r);overflow:hidden;background:#000}
+.mos .w{grid-column:1/-1}
+.mos img,.mos video{width:100%;height:100%;object-fit:cover}
+.tile{background:var(--bg2)!important;border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;justify-content:center;gap:8px;color:var(--ink)}
+.tile h3{font-size:34px}.tile ul{margin:0;padding-left:18px}.tile p{margin:0}
+.tile.red{background:var(--red)!important;border-color:var(--red)}
+.tile.cream{background:#f3ece2!important;color:#0c0c0f;align-items:center;padding:40px}
+.tile.cream img{object-fit:contain;max-width:420px}
+.stat b{font-family:var(--d);font-weight:900;font-size:clamp(56px,7vw,92px);line-height:.9;display:block}
+.vcap{padding:14px 4px 0;font-size:15px;color:var(--mute)}
+.vbox{background:transparent!important;border-radius:0!important}.vbox video,.vbox img{border-radius:var(--r);background:#000;height:auto}
+.nxt{display:block;width:100%;text-align:left;background:none;border:0;border-top:2px solid var(--ink);padding:40px 0 70px;color:var(--ink);cursor:pointer}
+.nxt small{color:var(--mute);font:300 16px Outfit}.nxt .d{font-size:clamp(46px,8vw,120px);transition:color .2s}
+.nxt:hover .d{color:var(--red)}
+@media(max-width:900px){.pj{grid-template-columns:1fr}.pj aside{position:static}}
+@media(max-width:600px){.mos{grid-template-columns:1fr}}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Fiche projet"><div id="sheetIn"></div></div>
+<button class="close" id="close" type="button">Fermer ✕</button>
+
+<script>
+{
+const M='media/';
+const P=[
+ {id:'kd16',hook:'Une minute pour faire exister une chaussure.',prev:'kd16-nike',t:'Nike KD16',full:'Nike KD16 Pathway Royalties',cat:'Vidéo publicitaire',year:'2026',role:'Réalisation, plans, montage',tools:'Premiere Pro, After Effects',ctx:'Projet de cours, 2e année',
+  thumb:'kd16-poster.jpg',
+  txt:['Un spot d\'environ une minute pour la KD16 Pathway Royalties, réalisé dans le cadre de mes cours de deuxième année.','J\'ai géré les plans puis le montage : une intro sombre et puissante, puis une séquence « DNA » qui décortique la chaussure. Tourné en 4K, monté sur Premiere Pro et After Effects.'],
+  media:`<div class="w vbox"><video controls playsinline preload="metadata" poster="${M}kd16-poster.jpg" src="${M}video-kd16-nike.mp4"></video><div class="vcap">Un problème lors de l'export fait parfois sauter l'effet noir et blanc par endroits : ce n'est pas voulu.</div></div>
+  <div class="tile"><h3 class="d">L'idée</h3><p>Faire monter la tension dans le noir avant de révéler le produit.</p></div>
+  <div class="tile red"><h3 class="d">Le format</h3><p>Environ 1 min, 16:9, rushes en 4K.</p></div>`},
+ {id:'stryve',hook:"Une marque streetwear créée de zéro, du nom jusqu'aux collabs.",t:'STRYVE',full:'STRYVE',cat:'Identité visuelle',year:'2026',role:'Identité visuelle, graphisme',tools:'Illustrator, Photoshop',ctx:'Projet de cours, 2e année',
+  thumb:'stryve-02-couverture.jpg',
+  txt:['Une marque streetwear fictive, imaginée dans le cadre de mes cours de deuxième année, à la croisée de la mode, du sport et de la musique. Le nom vient de « to strive », s\'efforcer.','Ambition, indépendance, culture : « From everywhere. For the few. » La charte réunit le système de logos, les couleurs, les typos et des applications, jusqu\'aux collabs fictives.'],
+  media:`<div class="w"><img loading="lazy" src="${M}stryve-02-couverture.jpg" alt="Charte STRYVE, couverture"></div>
+  <div class="w vbox"><img loading="lazy" src="${M}stryve-12-collab-4.jpg" alt="Visuel de collab fictive STRYVE x JolaGreen"><div class="vcap">Mon visuel préféré de la série : la collab fictive avec JolaGreen.</div></div>`+
+  ['03-brand-dna','04-logos','05-couleurs','06-typos','07-applications','09-collab-1','08-camo:w'].map(s=>{const[f,c]=s.split(':');return `<div${c?' class="w"':''}><img loading="lazy" src="${M}stryve-${f}.jpg" alt="Charte STRYVE, ${f.slice(3).replace('-',' ')}"></div>`}).join('')},
+ {id:'nexus',hook:"Donner à une académie de basket l'image de ses ambitions.",t:'Nexus',full:'Nexus Basketball Academy',cat:'Réseaux sociaux',year:'2026 – auj.',role:'Affiches, montage vidéo (bénévole)',tools:'Photoshop, Premiere Pro, Edits',ctx:'Équipe de trois',
+  thumb:'nexus-affiche-stage-avril-2026.jpg',
+  txt:['La communication Instagram d\'une académie de basket premium. On est trois jeunes à s\'en occuper, en bénévoles.','Je m\'occupe des affiches et des montages vidéo, dont les vidéos récap des stages. Bientôt, je prendrai aussi en charge le plan de communication.'],
+  media:`<div class="w vbox"><img loading="lazy" src="${M}nexus-affiche-stage-avril-2026.jpg" alt="Affiche Nexus, stage avril 2026"><div class="vcap">Affiche du stage d'avril 2026.</div></div>
+  <div class="vbox"><img loading="lazy" src="${M}nexus-concours-kd18-orange.jpg" alt="Affiche concours KD18 Atomic Pink, version orange"><div class="vcap">Concours KD18 : version orange…</div></div>
+  <div class="vbox"><img loading="lazy" src="${M}nexus-concours-kd18-bleu.jpg" alt="Affiche concours KD18 Atomic Pink, version bleue"><div class="vcap">…et sa déclinaison bleue, aux couleurs de la chaussure.</div></div>
+  <div class="w vbox"><img loading="lazy" src="${M}nexus-stage-bellecin.jpg" alt="Visuel Nexus x Bellecin, stage d'octobre 2026"><div class="vcap">Édition exceptionnelle Nexus x Bellecin, stage d'octobre 2026.</div></div>
+  <div class="vbox"><img loading="lazy" src="${M}nexus-welcome-coach.jpg" alt="Post de bienvenue d'un coach de l'académie"><div class="vcap">Post de présentation du staff.</div></div>
+  <div class="tile"><h3 class="d">Missions</h3><ul><li>Affiches des stages</li><li>Concours et posts du staff</li><li>Vidéos récap des stages</li><li>Bientôt : le plan de communication</li></ul></div>
+  <a class="w tile red" href="https://www.instagram.com/nexus_basketball_academy/" target="_blank" rel="noopener" style="text-decoration:none"><h3 class="d">Voir le compte →</h3><p>@nexus_basketball_academy sur Instagram</p></a>`},
+ {id:'yearbook',hook:"Un logo qui transforme l'année en cérémonie de remise de prix.",t:'Yearbook',full:'Yearbook Info-Com',cat:'Logo, édition',year:'2026 – 2027 · en cours',role:'Graphiste, création du logo',tools:'Illustrator, Photoshop',ctx:'BUT Info-Com',
+  thumb:'yearbook-logo.png',cream:1,
+  txt:['Le Yearbook 2026–2027 du BUT Information-Communication, sur le thème du cinéma.','J\'en suis le graphiste, et j\'ai créé le logo en partant de zéro : le Y devient un trophée, accompagné d\'une étoile filante.','Le projet est en cours : la suite arrive au fil de l\'année.'],
+  media:`<div class="w tile cream"><img loading="lazy" src="${M}yearbook-logo.png" alt="Logo Yearbook, le Y en forme de trophée"></div>
+  <div class="tile"><h3 class="d">Le thème</h3><p>Le cinéma : l'année racontée comme une cérémonie de remise de prix.</p></div>
+  <div class="tile red"><h3 class="d">Le logo</h3><p>Créé de zéro : un trophée qui dessine le Y, et une étoile filante.</p></div>`},
+ {id:'movo',hook:"De l'affiche d'auditions à l'invitation pour de grandes marques.",t:'MOVO',full:'MOVO',cat:'Stage, supports de com',year:'Fév. – mars 2026',role:'Stagiaire communication',tools:'Photoshop, InDesign',ctx:'Stage de 1re année, Paris',
+  thumb:'movo-affiche-auditions-web.jpg',
+  txt:['Stage de première année à Paris, dans une association de danse, de culture et de sport.','J\'y ai créé des supports de communication pour la Cie Nicolas Huchard et pour les événements de l\'association, ainsi qu\'une carte d\'invitation destinée à des marques réputées comme Hermès, Lacoste ou Nike.'],
+  media:`<div class="w vbox"><img loading="lazy" src="${M}movo-affiche-auditions-web.jpg" alt="Affiche Auditions, Cie Nicolas Huchard"><div class="vcap">Auditions, Cie Nicolas Huchard : version affiche.</div></div>
+  <div class="vbox"><img loading="lazy" src="${M}movo-wip-chatelet.jpg" alt="Affiche de la présentation W.I.P de la Cie Nicolas Huchard au Théâtre du Châtelet"><div class="vcap">Carte d'invitation pour la présentation W.I.P au Théâtre du Châtelet, envoyée à des marques comme Hermès, Lacoste ou Nike.</div></div>
+  <div class="vbox"><img loading="lazy" src="${M}movo-club-de-movo.jpg" alt="Affiche Le Club de MOVO, thème MTV"><div class="vcap">« Le Club de MOVO », soirée sur le thème MTV.</div></div>
+  <div class="vbox"><img loading="lazy" src="${M}movo-auditions-carre.jpg" alt="Visuel carré Auditions, Cie Nicolas Huchard"><div class="vcap">Auditions : déclinaison carrée pour les réseaux.</div></div>
+  <div class="tile red"><h3 class="d">Ce que j'ai fait</h3><ul><li>Affiches d'événements et de spectacles</li><li>Déclinaisons pour les réseaux</li><li>Carte d'invitation pour des marques</li></ul></div>`},
+ {id:'perso',hook:'Le terrain de jeu où le montage est devenu une passion.',prev:'perso-miles',t:'Activités perso',full:'Activités perso',cat:'Montage, TikTok',year:'En continu',role:'Montage',tools:'After Effects',ctx:'Projets personnels',
+  thumb:'miles-poster.jpg',
+  txt:['Des montages After Effects pour TikTok, autour du cinéma et des séries.','Trouver le rythme, choisir les bons plans, caler chaque coupe sur le son : c\'est ce que je préfère. Au départ c\'était un exercice de cours, c\'est devenu peu à peu une vraie passion.'],
+  media:[['miles','Miles Morales'],['entergalactic','Entergalactic'],['whiplash','Whiplash']].map(([f,n])=>`<div class="w vbox"><video controls muted loop playsinline preload="metadata" poster="${M}${f}-poster.jpg" src="${M}video-perso-${f}.mp4"></video><div class="vcap">${n} — montage After Effects</div></div>`).join('')+
+  `<div class="w tile red stat" style="flex-direction:row;flex-wrap:wrap;gap:30px;justify-content:space-between"><div><b>1,8 M</b>vues</div><div><b>690 K</b>vues</div><div><b>375 K</b>vues</div><p style="flex-basis:100%">Les vues de mes TikTok les plus vus sur mon compte.</p></div>`}
+];
+
+const mqTxt=w=>Array(8).fill(w.map(x=>`<span>${x}</span><svg><use href="#sE"/></svg>`).join('')).join('');
+document.getElementById('mq1').innerHTML=mqTxt(['Portfolio','2026','Eli Bellé-Passi','Pub · Graphisme · Montage']);
+document.getElementById('mq2').innerHTML=mqTxt(['Montage After Effects','Affiches','Identité visuelle','Conception-rédaction','Réseaux sociaux','Motion design']);
+document.getElementById('mq3').innerHTML=mqTxt(['Merci d\'être passé','À très vite','Eli Bellé-Passi']);
+document.getElementById('cards').innerHTML=P.map((p,i)=>`<a class="card rv" href="#projet-${p.id}" aria-label="Ouvrir la fiche ${p.full}"><div class="th${p.cream?' cream':''}"><img src="${M}${p.thumb}" alt="" loading="lazy">${p.prev?`<video muted loop playsinline preload="none" src="${M}video-${p.prev}.mp4"></video>`:''}</div><div><div class="lb"><b>${String(i+1).padStart(2,'0')}</b>${p.cat} · ${p.year}</div><h3 class="d">${p.t}</h3><p class="hk">${p.hook}</p><div class="tg">${p.tools.split(', ').map(t=>`<span>${t}</span>`).join('')}</div></div></a>`).join('');
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.card').forEach(c=>{const v=c.querySelector('video');if(!v)return;c.addEventListener('mouseenter',()=>{v.play().then(()=>c.classList.add('play')).catch(()=>{})});c.addEventListener('mouseleave',()=>{c.classList.remove('play');v.pause()})});
+
+const sheet=document.getElementById('sheet'),inner=document.getElementById('sheetIn'),closeB=document.getElementById('close');
+let lastFocus=null;
+function render(p,i){const n=P[(i+1)%P.length];
+ inner.innerHTML=`<div class="slide"><svg class="ico"><use href="#sE"/></svg><h2 class="d gl">${p.full}</h2><p>${p.cat}</p><div class="hbar"><svg><use href="#sE"/></svg><i></i><span>${p.year}</span></div></div>
+ <div class="wrap pj"><aside><span class="lb2">Projet ${String(i+1).padStart(2,'0')} — ${p.cat}</span><h3 class="d">${p.full}</h3>${p.txt.map(t=>`<p>${t}</p>`).join('')}
+ <dl class="meta"><dt>Date</dt><dd>${p.year}</dd><dt>Rôle</dt><dd>${p.role}</dd><dt>Outils</dt><dd>${p.tools}</dd><dt>Cadre</dt><dd>${p.ctx}</dd></dl></aside><div class="mos">${p.media}</div></div>
+ <div class="wrap"><button class="nxt" type="button" data-go="${n.id}"><small>Projet suivant</small><div class="d">${n.full} →</div></button></div>`;
+ inner.querySelector('.nxt').onclick=()=>{location.hash='projet-'+n.id};
+}
+function openP(id){const i=P.findIndex(p=>p.id===id);if(i<0)return closeP(false);
+ if(!sheet.classList.contains('open'))lastFocus=document.activeElement;
+ render(P[i],i);sheet.scrollTop=0;sheet.classList.add('open');document.body.classList.add('lock');document.title=P[i].full+' — Eli Bellé-Passi';closeB.focus({preventScroll:true});}
+function closeP(fromUser){inner.querySelectorAll('video').forEach(v=>v.pause());
+ if(!sheet.classList.contains('open'))return;
+ sheet.classList.remove('open');document.body.classList.remove('lock');document.title='Eli Bellé-Passi — Portfolio';
+ if(fromUser){history.replaceState(null,'','#projets');}
+ if(lastFocus)lastFocus.focus({preventScroll:true});}
+closeB.onclick=()=>closeP(true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))closeP(true)});
+function route(){const h=location.hash.slice(1);if(h.startsWith('projet-'))openP(h.slice(7));else closeP(false);}
+addEventListener('hashchange',route);route();
+
+/* section active dans la nav */
+const links=[...document.querySelectorAll('.nav nav a')];
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='bio'?'accueil':e.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}})},{rootMargin:'-45% 0px -50% 0px'});
+['accueil','bio','projets','parcours','contact'].forEach(id=>spy.observe(document.getElementById(id)));
+
+/* apparitions au défilement */
+const rvo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvo.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>rvo.observe(el));
+
+/* copier */
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const t=b.textContent;
+ (navigator.clipboard?navigator.clipboard.writeText(b.dataset.copy):Promise.reject()).then(()=>{b.textContent='Copié !';b.classList.add('ok')}).catch(()=>{b.textContent='Sélectionne le texte'}).finally(()=>setTimeout(()=>{b.textContent=t;b.classList.remove('ok')},1800))}));
+
+/* horloge Besançon */
+const ck=document.getElementById('clock');
+const tick=()=>{try{ck.textContent=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).format(new Date())}catch(e){}};tick();setInterval(tick,30000);
+}
+</script>
+</body>
+</html>
