@@ -195,7 +195,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
   <span class="lab rv"><b>03</b>Parcours<i></i></span>
   <h2 class="d h2 rv" style="margin-bottom:50px">Mon parcours, <span style="color:var(--red)">jusqu'ici.</span></h2>
   <div class="pc">
-   <div>
+   <div class="tl"><span class="tl-l" aria-hidden="true"><i id="tlFill"></i></span>
     <h3 class="d h4 rv">Expériences <svg><use href="#sE"/></svg></h3>
     <div class="xp rv"><div class="r"><b>Bénévole</b>2026 – auj.</div><div><h5>Nexus Basketball Academy</h5><p>Affiches des stages, visuels de concours et vidéos récap, en équipe de trois. Bientôt, le plan de communication.</p></div></div>
     <div class="xp rv"><div class="r"><b>Stagiaire</b>Fév. – mars 2026</div><div><h5>MOVO, Paris</h5><p>Affiches pour la Cie Nicolas Huchard et carte d'invitation pour une présentation au Théâtre du Châtelet, adressée à des marques comme Hermès, Lacoste ou Nike.</p></div></div>
@@ -306,6 +306,28 @@ a{color:inherit}img,video{display:block;max-width:100%}
 .rv{transition-delay:var(--dl,0s)}
 .h2.rv{transform:translateY(50px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
 .h2.rv.in{transform:none}
+
+/* titres : mots qui montent derrière un masque */
+.h2.rv,.h2.rv.in{transform:none;opacity:1}
+.sw{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .07em .06em;margin:0 -.07em -.06em}
+.sw>span{display:inline-block;transform:translateY(108%);transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--wi,0)*70ms + var(--dl,0s))}
+.in .sw>span,.slide.go .sw>span{transform:none}
+/* aperçu vivant des projets */
+.card .th img.g{opacity:0;transform:scale(1.12);transition:opacity .7s ease,transform 2.6s ease-out}
+.card .th img.g.on{opacity:1;transform:scale(1.02)}
+.card.live .th>img:first-child{transform:scale(1.06)}
+/* parcours qui se dessine */
+.tl{position:relative;padding-left:34px}
+.tl-l{position:absolute;left:5px;top:70px;bottom:24px;width:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.tl-l i{position:absolute;inset:0;background:linear-gradient(var(--red),#ff5a3c);transform:scaleY(0);transform-origin:top}
+.tl .xp{position:relative}
+.tl .xp::before{content:"";position:absolute;left:-34px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--bg2);border:2px solid #44444c;transition:background .35s,border-color .35s,box-shadow .5s}
+.tl .xp.lit::before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px rgba(232,32,42,.18)}
+.tl .xp h5{transition:color .35s}.tl .xp.lit h5{color:var(--ink)}
+/* carte qui s'ouvre en fiche */
+.fly{position:fixed;z-index:260;overflow:hidden;background:#000;pointer-events:none;will-change:transform}
+.fly img{width:100%;height:100%;object-fit:cover}.fly.cr{background:#f3ece2}.fly.cr img{object-fit:contain;padding:8%}
+@media (prefers-reduced-motion:reduce){.sw>span{transform:none!important}.tl-l i{transform:none!important}}
 /* glitch au survol */
 @keyframes gx{0%{text-shadow:-.045em 0 0 var(--cy),.045em 0 0 var(--mg);transform:none}20%{text-shadow:.08em -.02em 0 var(--cy),-.08em .02em 0 var(--mg);transform:translateX(-2px)}40%{text-shadow:-.06em .03em 0 var(--cy),.06em -.03em 0 var(--mg);transform:translateX(2px) skewX(-4deg)}60%{text-shadow:.03em 0 0 var(--cy),-.03em 0 0 var(--mg);transform:none}100%{text-shadow:0 0 0 transparent;transform:none}}
 .card:hover h3,.nxt:hover .d,.brand:hover span{animation:gx .45s steps(2,end) 1}
@@ -343,20 +365,20 @@ html.hascur a,html.hascur button,html.hascur .card,html.hascur [role=button]{cur
 {
 const M='media/';
 const P=[
- {id:'kd16',hook:'Une minute pour faire exister une chaussure.',prev:'kd16-nike',t:'Nike KD16',full:'Nike KD16 Pathway Royalties',cat:'Vidéo publicitaire',year:'2026',role:'Réalisation, plans, montage',tools:'Premiere Pro, After Effects',ctx:'Projet de cours, 2e année',
+ {id:'kd16',hook:'Une minute pour faire exister une chaussure.',prev:'prev-kd16',t:'Nike KD16',full:'Nike KD16 Pathway Royalties',cat:'Vidéo publicitaire',year:'2026',role:'Réalisation, plans, montage',tools:'Premiere Pro, After Effects',ctx:'Projet de cours, 2e année',
   thumb:'kd16-poster.jpg',
   txt:['Un spot d\'environ une minute pour la KD16 Pathway Royalties, réalisé dans le cadre de mes cours de deuxième année.','J\'ai géré les plans puis le montage : une intro sombre et puissante, puis une séquence « DNA » qui décortique la chaussure. Tourné en 4K, monté sur Premiere Pro et After Effects.'],
   media:`<div class="w vbox"><video controls playsinline preload="metadata" poster="${M}kd16-poster.jpg" src="${M}video-kd16-nike.mp4"></video><div class="vcap">Un problème lors de l'export fait parfois sauter l'effet noir et blanc par endroits : ce n'est pas voulu.</div></div>
   <div class="tile"><h3 class="d">L'idée</h3><p>Faire monter la tension dans le noir avant de révéler le produit.</p></div>
   <div class="tile red"><h3 class="d">Le format</h3><p>Environ 1 min, 16:9, rushes en 4K.</p></div>`},
  {id:'stryve',hook:"Une marque streetwear créée de zéro, du nom jusqu'aux collabs.",t:'STRYVE',full:'STRYVE',cat:'Identité visuelle',year:'2026',role:'Identité visuelle, graphisme',tools:'Illustrator, Photoshop',ctx:'Projet de cours, 2e année',
-  thumb:'stryve-02-couverture.jpg',
+  thumb:'stryve-02-couverture.jpg',gal:['stryve-12-collab-4.jpg','stryve-04-logos.jpg','stryve-09-collab-1.jpg'],
   txt:['Une marque streetwear fictive, imaginée dans le cadre de mes cours de deuxième année, à la croisée de la mode, du sport et de la musique. Le nom vient de « to strive », s\'efforcer.','Ambition, indépendance, culture : « From everywhere. For the few. » La charte réunit le système de logos, les couleurs, les typos et des applications, jusqu\'aux collabs fictives.'],
   media:`<div class="w"><img loading="lazy" src="${M}stryve-02-couverture.jpg" alt="Charte STRYVE, couverture"></div>
   <div class="w vbox"><img loading="lazy" src="${M}stryve-12-collab-4.jpg" alt="Visuel de collab fictive STRYVE x JolaGreen"><div class="vcap">Mon visuel préféré de la série : la collab fictive avec JolaGreen.</div></div>`+
   ['03-brand-dna','04-logos','05-couleurs','06-typos','07-applications','09-collab-1','08-camo:w'].map(s=>{const[f,c]=s.split(':');return `<div${c?' class="w"':''}><img loading="lazy" src="${M}stryve-${f}.jpg" alt="Charte STRYVE, ${f.slice(3).replace('-',' ')}"></div>`}).join('')},
  {id:'nexus',hook:"Donner à une académie de basket l'image de ses ambitions.",t:'Nexus',full:'Nexus Basketball Academy',cat:'Réseaux sociaux',year:'2026 – auj.',role:'Affiches, montage vidéo (bénévole)',tools:'Photoshop, Premiere Pro, Edits',ctx:'Équipe de trois',
-  thumb:'nexus-affiche-stage-avril-2026.jpg',
+  thumb:'nexus-affiche-stage-avril-2026.jpg',gal:['nexus-concours-kd18-orange.jpg','nexus-stage-bellecin.jpg','nexus-concours-kd18-bleu.jpg'],
   txt:['La communication Instagram d\'une académie de basket premium. On est trois jeunes à s\'en occuper, en bénévoles.','Je m\'occupe des affiches et des montages vidéo, dont les vidéos récap des stages. Bientôt, je prendrai aussi en charge le plan de communication.'],
   media:`<div class="w vbox"><img loading="lazy" src="${M}nexus-affiche-stage-avril-2026.jpg" alt="Affiche Nexus, stage avril 2026"><div class="vcap">Affiche du stage d'avril 2026.</div></div>
   <div class="vbox"><img loading="lazy" src="${M}nexus-concours-kd18-orange.jpg" alt="Affiche concours KD18 Atomic Pink, version orange"><div class="vcap">Concours KD18 : version orange…</div></div>
@@ -372,14 +394,14 @@ const P=[
   <div class="tile"><h3 class="d">Le thème</h3><p>Le cinéma : l'année racontée comme une cérémonie de remise de prix.</p></div>
   <div class="tile red"><h3 class="d">Le logo</h3><p>Créé de zéro : un trophée qui dessine le Y, et une étoile filante.</p></div>`},
  {id:'movo',hook:"De l'affiche d'auditions à l'invitation pour de grandes marques.",t:'MOVO',full:'MOVO',cat:'Stage, supports de com',year:'Fév. – mars 2026',role:'Stagiaire communication',tools:'Photoshop, InDesign',ctx:'Stage de 1re année, Paris',
-  thumb:'movo-affiche-auditions-web.jpg',
+  thumb:'movo-affiche-auditions-web.jpg',gal:['movo-wip-chatelet.jpg','movo-club-de-movo.jpg','movo-auditions-carre.jpg'],
   txt:['Stage de première année à Paris, dans une association de danse, de culture et de sport.','J\'y ai créé des supports de communication pour la Cie Nicolas Huchard et pour les événements de l\'association, ainsi qu\'une carte d\'invitation destinée à des marques réputées comme Hermès, Lacoste ou Nike.'],
   media:`<div class="w vbox"><img loading="lazy" src="${M}movo-affiche-auditions-web.jpg" alt="Affiche Auditions, Cie Nicolas Huchard"><div class="vcap">Auditions, Cie Nicolas Huchard : version affiche.</div></div>
   <div class="vbox"><img loading="lazy" src="${M}movo-wip-chatelet.jpg" alt="Affiche de la présentation W.I.P de la Cie Nicolas Huchard au Théâtre du Châtelet"><div class="vcap">Carte d'invitation pour la présentation W.I.P au Théâtre du Châtelet, envoyée à des marques comme Hermès, Lacoste ou Nike.</div></div>
   <div class="vbox"><img loading="lazy" src="${M}movo-club-de-movo.jpg" alt="Affiche Le Club de MOVO, thème MTV"><div class="vcap">« Le Club de MOVO », soirée sur le thème MTV.</div></div>
   <div class="vbox"><img loading="lazy" src="${M}movo-auditions-carre.jpg" alt="Visuel carré Auditions, Cie Nicolas Huchard"><div class="vcap">Auditions : déclinaison carrée pour les réseaux.</div></div>
   <div class="tile red"><h3 class="d">Ce que j'ai fait</h3><ul><li>Affiches d'événements et de spectacles</li><li>Déclinaisons pour les réseaux</li><li>Carte d'invitation pour des marques</li></ul></div>`},
- {id:'perso',hook:'Le terrain de jeu où le montage est devenu une passion.',prev:'perso-miles',t:'Activités perso',full:'Activités perso',cat:'Montage, TikTok',year:'En continu',role:'Montage',tools:'After Effects',ctx:'Projets personnels',
+ {id:'perso',hook:'Le terrain de jeu où le montage est devenu une passion.',prev:'prev-perso',t:'Activités perso',full:'Activités perso',cat:'Montage, TikTok',year:'En continu',role:'Montage',tools:'After Effects',ctx:'Projets personnels',
   thumb:'miles-poster.jpg',
   txt:['Des montages After Effects pour TikTok, autour du cinéma et des séries.','Trouver le rythme, choisir les bons plans, caler chaque coupe sur le son : c\'est ce que je préfère. Au départ c\'était un exercice de cours, c\'est devenu peu à peu une vraie passion.'],
   media:[['miles','Miles Morales'],['entergalactic','Entergalactic'],['whiplash','Whiplash']].map(([f,n])=>`<div class="w vbox"><video controls muted loop playsinline preload="metadata" poster="${M}${f}-poster.jpg" src="${M}video-perso-${f}.mp4"></video><div class="vcap">${n} — montage After Effects</div></div>`).join('')+
@@ -390,8 +412,7 @@ const mqTxt=w=>Array(8).fill(w.map(x=>`<span>${x}</span><svg><use href="#sE"/></
 document.getElementById('mq1').innerHTML=mqTxt(['Portfolio','2026','Eli Bellé-Passi','Pub · Graphisme · Montage']);
 document.getElementById('mq2').innerHTML=mqTxt(['Montage After Effects','Affiches','Identité visuelle','Conception-rédaction','Réseaux sociaux','Motion design']);
 document.getElementById('mq3').innerHTML=mqTxt(['Merci d\'être passé','À très vite','Eli Bellé-Passi']);
-document.getElementById('cards').innerHTML=P.map((p,i)=>`<a class="card rv" href="#projet-${p.id}" aria-label="Ouvrir la fiche ${p.full}"><div class="th${p.cream?' cream':''}"><img src="${M}${p.thumb}" alt="" loading="lazy">${p.prev?`<video muted loop playsinline preload="none" src="${M}video-${p.prev}.mp4"></video>`:''}</div><div><div class="lb"><b>${String(i+1).padStart(2,'0')}</b>${p.cat} · ${p.year}</div><h3 class="d">${p.t}</h3><p class="hk">${p.hook}</p><div class="tg">${p.tools.split(', ').map(t=>`<span>${t}</span>`).join('')}</div></div></a>`).join('');
-if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.card').forEach(c=>{const v=c.querySelector('video');if(!v)return;c.addEventListener('mouseenter',()=>{v.play().then(()=>c.classList.add('play')).catch(()=>{})});c.addEventListener('mouseleave',()=>{c.classList.remove('play');v.pause()})});
+document.getElementById('cards').innerHTML=P.map((p,i)=>`<a class="card rv" href="#projet-${p.id}" aria-label="Ouvrir la fiche ${p.full}"><div class="th${p.cream?' cream':''}"><img src="${M}${p.thumb}" alt="" loading="lazy">${(p.gal||[]).map(g=>`<img class="g" data-src="${M}${g}" alt="">`).join('')}${p.prev?`<video muted loop playsinline preload="none" src="${M}video-${p.prev}.mp4"></video>`:''}</div><div><div class="lb"><b>${String(i+1).padStart(2,'0')}</b>${p.cat} · ${p.year}</div><h3 class="d">${p.t}</h3><p class="hk">${p.hook}</p><div class="tg">${p.tools.split(', ').map(t=>`<span>${t}</span>`).join('')}</div></div></a>`).join('');
 
 const sheet=document.getElementById('sheet'),inner=document.getElementById('sheetIn'),closeB=document.getElementById('close');
 let lastFocus=null;
@@ -400,7 +421,7 @@ function render(p,i){const n=P[(i+1)%P.length];
  <div class="wrap pj"><aside><span class="lb2">Projet ${String(i+1).padStart(2,'0')} — ${p.cat}</span><h3 class="d">${p.full}</h3>${p.txt.map(t=>`<p>${t}</p>`).join('')}
  <dl class="meta"><dt>Date</dt><dd>${p.year}</dd><dt>Rôle</dt><dd>${p.role}</dd><dt>Outils</dt><dd>${p.tools}</dd><dt>Cadre</dt><dd>${p.ctx}</dd></dl></aside><div class="mos">${p.media}</div></div>
  <div class="wrap"><button class="nxt" type="button" data-go="${n.id}"><small>Projet suivant</small><div class="d">${n.full} →</div></button></div>`;
- inner.querySelector('.nxt').onclick=()=>{location.hash='projet-'+n.id};
+ if(window.__eliSplit){window.__eliSplit(inner.querySelector('.slide h2'));const sl=inner.querySelector('.slide');requestAnimationFrame(()=>requestAnimationFrame(()=>sl.classList.add('go')))}inner.querySelector('.nxt').onclick=()=>{location.hash='projet-'+n.id};
 }
 function openP(id){const i=P.findIndex(p=>p.id===id);if(i<0)return closeP(false);
  if(!sheet.classList.contains('open'))lastFocus=document.activeElement;
@@ -467,6 +488,49 @@ reel.addEventListener('click',e=>{if(e.target===reel)closeReel()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&reel.classList.contains('open'))closeReel()});
 /* pause de la vidéo d'accueil hors écran */
 if(hvid)new IntersectionObserver(es=>es.forEach(e=>{if(RM)return;if(e.isIntersecting)hvid.play().catch(()=>{});else hvid.pause()})).observe(hvid);
+
+/* ===== animations (2) ===== */
+{
+/* titres : découpe en mots */
+const split=h=>{if(h.dataset.split)return;h.dataset.split=1;let i=0;
+ const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const fr=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){fr.append(w);return}const o=document.createElement('span');o.className='sw';const k=document.createElement('span');k.textContent=w;k.style.setProperty('--wi',i++);o.append(k);fr.append(o)});c.replaceWith(fr)}else if(c.nodeType===1&&!c.classList.contains('sw'))walk(c)});
+ walk(h)};
+document.querySelectorAll('h2.h2').forEach(split);
+window.__eliSplit=split;
+/* aperçu vivant */
+const cards=[...document.querySelectorAll('.card')];
+const live=(c,on)=>{const v=c.querySelector('video'),gs=[...c.querySelectorAll('img.g')];
+ if(on){if(c._live)return;c._live=1;c.classList.add('live');
+  if(v){v.play().then(()=>c.classList.add('play')).catch(()=>{})}
+  else if(gs.length){gs.forEach(g=>{if(!g.src)g.src=g.dataset.src});let k=0;const step=()=>{const ix=k%(gs.length+1);gs.forEach((g,j)=>g.classList.toggle('on',j===ix));k++};step();c._t=setInterval(step,1100)}}
+ else{if(!c._live)return;c._live=0;c.classList.remove('live','play');if(v)v.pause();clearInterval(c._t);gs.forEach(g=>g.classList.remove('on'))}};
+if(!RM){
+ if(FINE)cards.forEach(c=>{c.addEventListener('mouseenter',()=>live(c,true));c.addEventListener('mouseleave',()=>live(c,false))});
+ else{const io=new IntersectionObserver(es=>es.forEach(e=>live(e.target,e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'});cards.forEach(c=>io.observe(c))}
+}
+/* parcours qui se dessine */
+const tl=document.querySelector('.tl'),fill=document.getElementById('tlFill'),xps=[...tl.querySelectorAll('.xp')];
+const drawTl=()=>{const l=fill.parentElement.getBoundingClientRect(),mark=innerHeight*0.62;
+ const p=RM?1:Math.max(0,Math.min(1,(mark-l.top)/l.height));fill.style.transform=`scaleY(${p})`;
+ xps.forEach(x=>x.classList.toggle('lit',RM||x.getBoundingClientRect().top+30<mark))};
+let tq=false;addEventListener('scroll',()=>{if(!tq){tq=true;requestAnimationFrame(()=>{drawTl();tq=false})}},{passive:true});addEventListener('resize',drawTl);drawTl();
+/* carte qui s'ouvre en fiche */
+cards.forEach(c=>c.addEventListener('click',e=>{
+ if(RM||e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)return;
+ const th=c.querySelector('.th'),r=th.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+ e.preventDefault();live(c,false);const ct=document.querySelector('.ctag');if(ct)ct.classList.remove('on');
+ const src=(c.querySelector('img.g.on')||th.querySelector('img')).currentSrc||th.querySelector('img').src;
+ const fly=document.createElement('div');fly.className='fly'+(th.classList.contains('cream')?' cr':'');fly.innerHTML=`<img src="${src}" alt="">`;
+ Object.assign(fly.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'18px'});
+ (document.getElementById('eli')||document.body).append(fly);
+ const top=parseFloat(getComputedStyle(document.getElementById('sheet')).top)||0;
+ const a=fly.animate([{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'18px'},{left:'0px',top:top+'px',width:innerWidth+'px',height:(innerHeight-top)+'px',borderRadius:'0px'}],{duration:640,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
+ a.onfinish=()=>{const sh=document.getElementById('sheet');sh.style.transition='none';
+  location.hash=c.getAttribute('href').slice(1);
+  requestAnimationFrame(()=>{sh.style.transition='';fly.animate([{opacity:1},{opacity:0}],{duration:450,easing:'ease-out',fill:'forwards'}).onfinish=()=>fly.remove()});
+ };
+}));
+}
 
 /* horloge Besançon */
 const ck=document.getElementById('clock');
