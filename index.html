@@ -305,6 +305,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
 /* révélations */
 .rv{transition-delay:var(--dl,0s)}
 .h2.rv{transform:translateY(50px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.h2.rv.in{transform:none}
 /* glitch au survol */
 @keyframes gx{0%{text-shadow:-.045em 0 0 var(--cy),.045em 0 0 var(--mg);transform:none}20%{text-shadow:.08em -.02em 0 var(--cy),-.08em .02em 0 var(--mg);transform:translateX(-2px)}40%{text-shadow:-.06em .03em 0 var(--cy),.06em -.03em 0 var(--mg);transform:translateX(2px) skewX(-4deg)}60%{text-shadow:.03em 0 0 var(--cy),-.03em 0 0 var(--mg);transform:none}100%{text-shadow:0 0 0 transparent;transform:none}}
 .card:hover h3,.nxt:hover .d,.brand:hover span{animation:gx .45s steps(2,end) 1}
