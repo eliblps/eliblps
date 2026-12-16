@@ -104,7 +104,10 @@ a{color:inherit}img,video{display:block;max-width:100%}
 <!-- PRÉSENTATION -->
 <style>
 .sec{padding-block:clamp(80px,10vw,140px)}
-.lab{display:block;font-family:var(--d);font-weight:800;font-size:20px;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:12px}
+.lab{display:flex;align-items:center;gap:16px;font-family:var(--d);font-weight:800;font-size:clamp(24px,2.6vw,34px);letter-spacing:1.5px;color:var(--ink);text-transform:uppercase;margin-bottom:22px;line-height:1}
+.lab b{font-weight:900;color:var(--red);font-size:1.15em;-webkit-text-stroke:0}
+.lab i{flex:1;height:2px;background:linear-gradient(90deg,var(--red),transparent);max-width:420px}
+.ct .lab{justify-content:center}.ct .lab i{display:none}
 .h2{font-size:clamp(52px,7.5vw,112px)}
 .bio{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:clamp(34px,6vw,90px);align-items:center}
 .ph{position:relative;aspect-ratio:4/5;max-width:420px;width:100%;margin:0 auto}
@@ -123,7 +126,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
  <div class="bio">
   <div class="ph rv"><img src="media/eli-photo.png" alt="Portrait d'Eli Bellé-Passi"><span class="tag">19 ans · Besançon</span></div>
   <div>
-   <span class="lab rv">(01) Présentation</span>
+   <span class="lab rv"><b>01</b>Présentation<i></i></span>
    <h2 class="d h2 rv">Salut, moi c'est <span style="color:var(--red)">Eli.</span></h2>
    <div class="blocks">
     <div class="blk rv"><span class="n">01</span><div><h3>Mon profil</h3><p>Étudiant en deuxième année de BUT Information-Communication, parcours Publicité, à l'IUT de Besançon-Vesoul. J'apprends la pub par la conception-rédaction, le graphisme et le montage : je cherche l'insight, puis j'en tire une créa.</p></div></div>
@@ -134,24 +137,6 @@ a{color:inherit}img,video{display:block;max-width:100%}
   </div>
  </div>
 </section>
-<style>
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(232,32,42,.06))}
-.st{padding:clamp(28px,4vw,54px) 20px;text-align:center;border-left:1px solid var(--line);position:relative;overflow:hidden}
-.st:first-child{border-left:0}
-.st b{display:block;font-family:var(--d);font-weight:900;font-size:clamp(52px,7vw,104px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
-.st b em{font-style:normal;color:var(--red)}
-.st>span{color:var(--mute);font-size:15px}.st b span{color:inherit;font-size:inherit}
-.st::after{content:"";position:absolute;left:20%;right:20%;bottom:0;height:3px;background:var(--red);transform:scaleX(0);transition:transform .9s .2s cubic-bezier(.2,.8,.2,1)}
-.st.in::after{transform:none}
-@media(max-width:600px){.hcta{gap:10px}.hcta .btn{font-size:16px;min-height:42px;padding:9px 16px 7px;white-space:nowrap}.hcta .btn.play{flex-basis:auto}}
-@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(3){border-left:0}.st:nth-child(n+3){border-top:1px solid var(--line)}}
-</style>
-<div class="stats" aria-label="Quelques chiffres">
- <div class="st rv"><b><span class="cnt" data-to="1.8" data-dec="1">1,8</span><em> M</em></b><span>vues sur mon TikTok le plus vu</span></div>
- <div class="st rv"><b><span class="cnt" data-to="6">6</span></b><span>projets sélectionnés</span></div>
- <div class="st rv"><b><span class="cnt" data-to="5">5</span></b><span>logiciels Adobe au quotidien</span></div>
- <div class="st rv"><b><span class="cnt" data-to="1">1</span></b><span>stage à Paris, chez MOVO</span></div>
-</div>
 <div class="mq o" aria-hidden="true"><div id="mq2"></div></div>
 
 <!-- PROJETS -->
@@ -179,7 +164,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
 @media(max-width:900px){.card,.card:nth-child(even){grid-template-columns:1fr}.card:nth-child(even) .th{order:0}}
 </style>
 <section id="projets" class="wrap sec" style="padding-top:clamp(70px,8vw,110px)">
- <span class="lab rv">(02) Projets</span>
+ <span class="lab rv"><b>02</b>Projets<i></i></span>
  <div class="sec-h rv"><h2 class="d h2">Projets sélectionnés</h2><p>Six projets, trois terrains : l'image, la vidéo et les idées.</p></div>
  <p class="hint rv">Clique sur un projet pour ouvrir sa fiche : le contexte, l'idée et la fabrication.</p>
  <div class="grid" id="cards"></div>
@@ -207,7 +192,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
 </style>
 <section id="parcours" class="sec tone" style="background:var(--bg2);border-block:1px solid var(--line)">
  <div class="wrap">
-  <span class="lab rv">(03) Parcours</span>
+  <span class="lab rv"><b>03</b>Parcours<i></i></span>
   <h2 class="d h2 rv" style="margin-bottom:50px">Mon parcours, <span style="color:var(--red)">jusqu'ici.</span></h2>
   <div class="pc">
    <div>
@@ -247,7 +232,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
 </style>
 <section id="contact" class="sec ct tone">
  <div class="wrap">
-  <span class="lab rv">(04) Contact</span>
+  <span class="lab rv"><b>04</b>Contact<i></i></span>
   <h2 class="d h2 gl rv">On en parle&nbsp;?</h2>
   <p class="s rv">Un stage, un projet ou simplement un retour sur mon travail : écris-moi, je réponds vite.</p>
   <div class="cards rv">
@@ -319,19 +304,15 @@ a{color:inherit}img,video{display:block;max-width:100%}
 .prog{position:fixed;left:0;top:var(--wp-admin--admin-bar--height,0px);height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
 /* révélations */
 .rv{transition-delay:var(--dl,0s)}
-.h2.rv{opacity:1;transform:none;clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.2,.8,.2,1)}
-.h2.rv.in{clip-path:inset(0 0 -10% 0)}
+.h2.rv{transform:translateY(50px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
 /* glitch au survol */
 @keyframes gx{0%{text-shadow:-.045em 0 0 var(--cy),.045em 0 0 var(--mg);transform:none}20%{text-shadow:.08em -.02em 0 var(--cy),-.08em .02em 0 var(--mg);transform:translateX(-2px)}40%{text-shadow:-.06em .03em 0 var(--cy),.06em -.03em 0 var(--mg);transform:translateX(2px) skewX(-4deg)}60%{text-shadow:.03em 0 0 var(--cy),-.03em 0 0 var(--mg);transform:none}100%{text-shadow:0 0 0 transparent;transform:none}}
 .card:hover h3,.nxt:hover .d,.brand:hover span{animation:gx .45s steps(2,end) 1}
 /* curseur */
-.cur,.cur2{position:fixed;left:0;top:0;pointer-events:none;z-index:500;border-radius:50%;transform:translate3d(-100px,-100px,0)}
-.cur{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--red)}
-.cur2{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid rgba(243,236,226,.6);transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s}
-.cur2.big{width:74px;height:74px;margin:-37px 0 0 -37px;background:rgba(232,32,42,.14);border-color:var(--red)}
-.cur2 b{position:absolute;inset:0;display:grid;place-items:center;font:600 11px Outfit;letter-spacing:1px;text-transform:uppercase;color:var(--ink);opacity:0;transition:opacity .2s}
-.cur2.big b{opacity:1}
-html.hascur,html.hascur a,html.hascur button{cursor:none}
+html.hascur,html.hascur body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2028%2028%27%3E%3Cpath%20d%3D%27M4%203%20L4%2022%20L9.2%2017.4%20L12.6%2025%20L16.4%2023.3%20L13%2015.8%20L20%2015.6%20Z%27%20fill%3D%27%23f3ece2%27%20stroke%3D%27%230c0c0f%27%20stroke-width%3D%271.6%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 4 3,auto}
+html.hascur a,html.hascur button,html.hascur .card,html.hascur [role=button]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2028%2028%27%3E%3Cpath%20d%3D%27M4%203%20L4%2022%20L9.2%2017.4%20L12.6%2025%20L16.4%2023.3%20L13%2015.8%20L20%2015.6%20Z%27%20fill%3D%27%23e8202a%27%20stroke%3D%27%23f3ece2%27%20stroke-width%3D%271.6%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 4 3,pointer}
+.ctag{position:fixed;left:0;top:0;z-index:500;pointer-events:none;background:var(--red);color:var(--ink);font-family:var(--d);font-weight:800;font-size:17px;letter-spacing:1px;text-transform:uppercase;padding:7px 14px 5px;border-radius:999px;white-space:nowrap;opacity:0;transform:translate3d(-200px,-200px,0) scale(.6);transition:opacity .2s,scale .2s}
+.ctag.on{opacity:1}
 /* intro */
 .intro{position:fixed;inset:0;z-index:600;background:#0c0c0f;display:grid;place-items:center;transition:opacity .6s ease .1s,visibility 0s .7s}
 .intro.out{opacity:0;visibility:hidden}
@@ -349,7 +330,7 @@ html.hascur,html.hascur a,html.hascur button{cursor:none}
 .reel button{position:absolute;top:calc(16px + var(--wp-admin--admin-bar--height,0px));right:max(3vw,14px);min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--d);font-weight:800;font-size:19px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
 .reel button:hover{background:var(--red);border-color:var(--red)}
 .reel p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--mute);font-size:14px;margin:0}
-@media (prefers-reduced-motion:reduce){.h2.rv{clip-path:none}.intro{display:none}.prog{display:none}}
+@media (prefers-reduced-motion:reduce){.intro{display:none}.prog{display:none}}
 </style>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <div class="intro" id="intro" aria-hidden="true"><div><svg><use href="#sE"/></svg><span>Eli Bellé-Passi</span></div><i></i></div>
@@ -455,10 +436,7 @@ const startHero=()=>{const hv=document.getElementById('hvid');if(!hv)return;cons
 if(RM||seen||location.hash.startsWith('#projet-')){intro.remove();startHero()}
 else{setTimeout(()=>{intro.classList.add('out');startHero();setTimeout(()=>intro.remove(),900)},1500)}
 /* délais en cascade */
-document.querySelectorAll('.blocks,.stats,.side,.cards,.sk,.pills').forEach(g=>[...g.querySelectorAll(':scope > .rv, :scope > *')].forEach((el,i)=>el.style.setProperty('--dl',(i*0.09)+'s')));
-/* compteurs */
-const cnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cnt.unobserve(e.target);const el=e.target,to=parseFloat(el.dataset.to),dec=+(el.dataset.dec||0);if(RM){return}const t0=performance.now(),D=1400;const f=t=>{const k=Math.min(1,(t-t0)/D),v=to*(1-Math.pow(1-k,3));el.textContent=v.toFixed(dec).replace('.',',');if(k<1)requestAnimationFrame(f)};el.textContent='0';requestAnimationFrame(f)}),{threshold:.6});
-document.querySelectorAll('.cnt').forEach(el=>cnt.observe(el));
+document.querySelectorAll('.blocks,.side,.cards,.sk,.pills').forEach(g=>[...g.querySelectorAll(':scope > .rv, :scope > *')].forEach((el,i)=>el.style.setProperty('--dl',(i*0.09)+'s')));
 /* barre de progression + parallax du titre + bandeaux qui réagissent au défilement */
 const prog=document.getElementById('prog'),ht=document.getElementById('htitle'),mqs=[...document.querySelectorAll('.mq > div')];
 let lastY=scrollY,vel=0,ticking=false;
@@ -469,15 +447,15 @@ const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-inne
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 setInterval(()=>{if(Math.abs(vel)>0.05){vel*=0.6;mqs.forEach(m=>m.parentElement.style.transform=`skewY(${-vel*0.12}deg)`)}},60);
 onScroll();
-/* curseur personnalisé + boutons magnétiques */
+/* curseur + étiquette « Voir le projet » + boutons magnétiques */
 if(FINE&&!RM){
- const c1=document.createElement('div'),c2=document.createElement('div');c1.className='cur';c2.className='cur2';c2.innerHTML='<b>Voir</b>';(document.getElementById('eli')||document.body).append(c1,c2);document.documentElement.classList.add('hascur');
- let x=-100,y=-100,x2=x,y2=y;
- addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;c1.style.transform=`translate3d(${x}px,${y}px,0)`},{passive:true});
- const loop=()=>{x2+=(x-x2)*0.18;y2+=(y-y2)*0.18;c2.style.transform=`translate3d(${x2}px,${y2}px,0)`;requestAnimationFrame(loop)};loop();
- document.addEventListener('mouseover',e=>{const card=e.target.closest('.card');const lnk=e.target.closest('a,button');c2.classList.toggle('big',!!card);c2.style.borderColor=(!card&&lnk)?'var(--red)':''});
- document.addEventListener('mouseleave',()=>{x=y=-100});
- document.querySelectorAll('.btn,.pill').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*0.18}px,${(e.clientY-r.top-r.height/2)*0.25}px)`});b.addEventListener('mouseleave',()=>{b.style.transform=''})});
+ document.documentElement.classList.add('hascur');
+ const tag=document.createElement('div');tag.className='ctag';tag.textContent='Voir le projet';(document.getElementById('eli')||document.body).append(tag);
+ let over=false;
+ addEventListener('mousemove',e=>{tag.style.transform=`translate3d(${e.clientX+18}px,${e.clientY+20}px,0)`;},{passive:true});
+ document.addEventListener('mouseover',e=>{const c=!!e.target.closest('.card');if(c!==over){over=c;tag.classList.toggle('on',c)}});
+ document.addEventListener('mouseleave',()=>{tag.classList.remove('on');over=false});
+ document.querySelectorAll('.btn,.pill').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*0.15}px,${(e.clientY-r.top-r.height/2)*0.22}px)`});b.addEventListener('mouseleave',()=>{b.style.transform=''})});
 }
 /* showreel */
 const reel=document.getElementById('reel'),rv=document.getElementById('reelVid'),hvid=document.getElementById('hvid');
